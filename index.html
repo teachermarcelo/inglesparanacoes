@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Inglês Para Nações | Domine o Inglês com Propósito</title>
+    <!-- Font Awesome 6 (ícones leves) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        /* Fonte Inter do Google */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap');
+
+        :root {
+            --deep-blue: #0a1a3a;
+            --royal-gold: #f5b042;
+            --gold-dark: #dc8e1a;
+            --sky-accent: #2dd4bf;
+            --soft-white: #fefdf8;
+            --text-muted: #334155;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #128C7E;
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --border-radius-card: 1.75rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Centralização global para todos os textos e blocos principais */
+        .hero, .features, .tracks, .steps-section, .testimonials, .pricing, .final-cta, footer {
+            text-align: center;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: white;
+            color: var(--deep-blue);
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #f5b042 0%, #e49322 100%);
+            color: #0a1a3a;
+            box-shadow: 0 8px 20px rgba(245, 176, 66, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px rgba(245, 176, 66, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 80px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-dark);
+            transform: scale(1.02);
+        }
+
+        /* HERO - centralizado e responsivo */
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #0b1f3b, #030b17);
+            position: relative;
+            padding: 3rem 0 4rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge-light {
+            background: rgba(245, 176, 66, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            color: #f5b042;
+            border: 1px solid rgba(245, 176, 66, 0.3);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #fff, #f5d17a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e6;
+            max-width: 550px;
+            margin: 0 auto 1.8rem;
+        }
+
+        /* Dashboard Mockup - centralizado e responsivo */
+        .dashboard-mock {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin-top: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(245, 176, 66, 0.3);
+            text-align: left;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 1px solid #eef2ff;
+            padding-bottom: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .stats-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .stat-value {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #475569;
+        }
+
+        .grid-dash {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .progress-lesson {
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1rem;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 60px;
+            height: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            width: 68%;
+            background: linear-gradient(90deg, var(--royal-gold), #f5bc70);
+            height: 100%;
+            border-radius: 60px;
+        }
+
+        .ai-chat-preview {
+            background: #ecfdf5;
+            border-radius: 24px;
+            padding: 1rem;
+            border-left: 5px solid var(--sky-accent);
+        }
+
+        /* Features cards */
+        .features {
+            padding: 4rem 0;
+            background: var(--soft-white);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+        }
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0.5rem auto 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.8rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: var(--border-radius-card);
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #f1e9db;
+        }
+        .feature-icon {
+            font-size: 2.4rem;
+            color: var(--royal-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* trilhas badges centralizadas */
+        .track-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-top: 1.8rem;
+        }
+        .badge-track {
+            background: white;
+            border-radius: 100px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+        }
+
+        /* steps section */
+        .steps-section {
+            background: linear-gradient(110deg, #0f233f 0%, #07152b 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .step-item {
+            text-align: center;
+        }
+        .step-number {
+            background: var(--royal-gold);
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            border-radius: 60px;
+            color: var(--deep-blue);
+        }
+
+        /* depoimentos */
+        .testimonials {
+            background: #ffffff;
+            padding: 4rem 0;
+        }
+        .testi-card {
+            background: #f9fafb;
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Pricing card centralizado */
+        .pricing {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, #fefdf6 0%, #fff6e8 100%);
+        }
+        .price-card-premium {
+            max-width: 520px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid var(--royal-gold);
+            position: relative;
+            text-align: center;
+        }
+        .popular-tag {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--royal-gold);
+            padding: 0.3rem 1.3rem;
+            border-radius: 60px;
+            font-weight: 800;
+            color: #0a1a3a;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 1.5rem;
+            display: inline-block;
+            width: 100%;
+        }
+        .price-features li {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* CTA final */
+        .final-cta {
+            background: #0b2545;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        footer {
+            background: #030712;
+            color: #9ca3af;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVIDADE total */
+        @media (max-width: 760px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .grid-dash {
+                grid-template-columns: 1fr;
+            }
+            .stats-group {
+                gap: 1rem;
+            }
+            .feature-grid {
+                gap: 1.2rem;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            .price-card-premium {
+                padding: 1.5rem;
+            }
+            .badge-track {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .btn-whatsapp {
+                font-size: 0.85rem;
+                padding: 0.8rem 1rem;
+            }
+            .step-number {
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* lista de beneficios */
+        .check-icon {
+            color: var(--royal-gold);
+            font-weight: bold;
+        }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <!-- HERO PRINCIPAL -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge-light"><i class="fas fa-fire"></i> LANÇAMENTO OFICIAL</span>
+                <h1>Inglês que conecta<br>Fé, Fluência & Nações</h1>
+                <p>Domine o idioma global com propósito espiritual, gamificação bíblica e Inteligência Artificial — para missionários, líderes e cristãos visionários.</p>
+                <a href="https://wa.me/5541998778348?text=quero%20alcan%C3%A7ar%20na%C3%A7oes%20atrav%C3%A9s%20do%20Ingl%C3%AAs" class="btn btn-primary"><i class="fab fa-whatsapp"></i> QUERO MINHA VAGA AGORA</a>
+                <div style="margin-top: 0.8rem; font-size: 0.75rem; opacity: 0.7;">✅ 7 dias de garantia total • Cancele quando quiser</div>
+
+                <!-- MOCKUP DO PAINEL (centralizado) -->
+                <div class="dashboard-mock">
+                    <div class="dash-top">
+                        <div><i class="fas fa-church" style="color: var(--royal-gold);"></i> <strong style="color:#0a1a3a;">Inglês Para Nações</strong></div>
+                        <div class="stats-group">
+                            <div class="stat"><div class="stat-value">2.3k+</div><div class="stat-label">Alunos</div></div>
+                            <div class="stat"><div class="stat-value">4.98</div><div class="stat-label">★ Avaliação</div></div>
+                        </div>
+                    </div>
+                    <div class="grid-dash">
+                        <div class="progress-lesson">
+                            <div><i class="fas fa-cross"></i> <strong>Trilha "Salmos & Adoração"</strong></div>
+                            <div class="progress-bar"><div class="progress-fill"></div></div>
+                            <div style="display: flex; justify-content: space-between;"><span>Progresso atual</span><span style="font-weight:600;">68%</span></div>
+                            <div class="mt-2" style="font-size:0.8rem"><i class="fas fa-trophy" style="color: var(--royal-gold);"></i> Próxima conquista: "Mestre da Evangelização"</div>
+                        </div>
+                        <div class="ai-chat-preview">
+                            <i class="fas fa-robot" style="font-size: 1.5rem; color: #0f3b2c;"></i>
+                            <h4 style="margin: 6px 0 4px;">🤖 Assistente IA</h4>
+                            <p style="font-size:0.75rem;">"Vamos praticar diálogos sobre missões? Pergunte-me sobre Atos 1:8!"</p>
+                            <span style="background:#dcfce7; padding: 0.2rem 1rem; border-radius: 60px; font-size:0.65rem;">Online 24h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES (RECURSOS) -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experiência completa que vai além do inglês</h2>
+                <p>Ferramentas de ponta para acelerar sua fluência com propósito eterno</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-gamepad"></i></div><h3>Gamificação Cristã</h3><p>Desbloqueie relíquias, versículos e medalhas espirituais. Cada lição vira uma jornada de recompensa.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-comment-dots"></i></div><h3>Conversação IA Profética</h3><p>Chat avançado com voz, treinado em teologia, literatura cristã e diálogos missionários.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3>Trilhas Personalizadas</h3><p>Teste de nivelamento e rota de aprendizado focada no seu chamado: pregação, louvor, negócios ou viagens.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-microphone-alt"></i></div><h3>Reconhecimento de Fala</h3><p>Correção de pronúncia em tempo real para soar como um nativo ao compartilhar sua fé.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-globe-americas"></i></div><h3>Comunidade Global</h3><p>Interaja com alunos de 14 países, pratique inglês em calls de oração e grupos de imersão.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-certificate"></i></div><h3>Certificação Ministerial</h3><p>Diploma internacional com selo de proficiência para missões e intercâmbios cristãos.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRILHAS ESPECIALIZADAS (centralizado) -->
+    <section class="tracks">
+        <div class="container">
+            <div class="section-header">
+                <h2>6 Trilhas que transformam seu chamado</h2>
+                <p>Estude o idioma com vocabulário contextual e devocionais exclusivos</p>
+            </div>
+            <div class="track-wrapper">
+                <div class="badge-track"><i class="fas fa-hands-praying"></i> Adoração & Louvor</div>
+                <div class="badge-track"><i class="fas fa-bible"></i> Hermenêutica Bíblica</div>
+                <div class="badge-track"><i class="fas fa-church"></i> Pregação & Teologia</div>
+                <div class="badge-track"><i class="fas fa-plane"></i> Viagens Missionárias</div>
+                <div class="badge-track"><i class="fas fa-chart-simple"></i> Negócios com Propósito</div>
+                <div class="badge-track"><i class="fas fa-flask"></i> Ciência e Fé</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA (centralizado) -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="section-header" style="color:white;">
+                <h2 style="color:white;">Sua Jornada em 4 passos</h2>
+                <p style="color:#cbd5e1;">Comece hoje e impacte nações através do idioma</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item"><div class="step-number">1</div><h3>Escolha o plano</h3><p>Acesso imediato + bônus exclusivo</p></div>
+                <div class="step-item"><div class="step-number">2</div><h3>Ative sua conta</h3><p>Cadastro em menos de 2 minutos</p></div>
+                <div class="step-item"><div class="step-number">3</div><h3>Teste de nível + trilha</h3><p>Personalizamos o aprendizado</p></div>
+                <div class="step-item"><div class="step-number">4</div><h3>Evolua com IA</h3><p>Prática diária com feedback sobrenatural</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS (centralizado) -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Vidas transformadas</h2>
+                <p>O que missionários, pastores e estudantes estão conquistando</p>
+            </div>
+            <div class="feature-grid">
+                <div class="testi-card"><i class="fas fa-quote-left" style="color: var(--royal-gold); opacity:0.5; font-size: 1.8rem;"></i><p style="margin-top: 0.5rem;">"Depois do Inglês para Nações, preguei nos EUA sem tradutor. O método com propósito acelerou meu aprendizado."</p><div class="mt-3"><strong>— Priscila Mendes</strong><div style="font-size:0.8rem;">Missionária em Orlando</div></div></div>
+                <div class="testi-card"><i class="fas fa-quote-left" style="color: var(--royal-gold); opacity:0.5; font-size: 1.8rem;"></i><p>"A gamificação me fez estudar 2h por dia sem perceber. Conquistei nível avançado em 6 meses!"</p><div class="mt-3"><strong>— Rafael Souza</strong><div style="font-size:0.8rem;">Líder de Jovens</div></div></div>
+                <div class="testi-card"><i class="fas fa-quote-left" style="color: var(--royal-gold); opacity:0.5; font-size: 1.8rem;"></i><p>"A IA entende contexto bíblico! Melhor ferramenta para quem deseja comunicar o evangelho em inglês."</p><div class="mt-3"><strong>— Sarah Lee</strong><div style="font-size:0.8rem;">Embaixadora do projeto</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREÇO ÚNICO (centralizado e com itens removidos: sem aulas ao vivo, sem certificado/ranking, sem grupo vip) -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Oferta exclusiva de abertura</h2>
+                <p>Investimento que cabe no seu bolso e transforma seu futuro ministerial</p>
+            </div>
+            <div class="price-card-premium">
+                <div class="popular-tag"><i class="fas fa-crown"></i> MAIS ESCOLHIDO</div>
+                <h3 style="font-size: 1.8rem;">Plano Missões</h3>
+                <div style="font-size: 3rem; font-weight:800; margin: 0.8rem 0;">R$ 14,99 <span style="font-size: 1rem;">/mês</span></div>
+                <p style="margin-bottom: 1rem;">Acesso total • Sem fidelidade • Cancele quando quiser</p>
+                <a href="https://wa.me/5541998778348?text=quero%20alcan%C3%A7ar%20na%C3%A7oes%20atrav%C3%A9s%20do%20Ingl%C3%AAs" class="btn-whatsapp" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;"><i class="fab fa-whatsapp"></i> QUERO ALCANÇAR NAÇÕES</a>
+                <div style="margin: 1rem 0 0.5rem;"><i class="fas fa-shield-alt"></i> Garantia incondicional de 7 dias</div>
+                
+                <ul class="price-features">
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Todas as 6 trilhas especializadas</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Chat com IA ilimitado (voz + texto)</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Análise de pronúncia em tempo real</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Lições interativas com gamificação espiritual</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Conteúdo devocional + vocabulário contextual</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--royal-gold);"></i> Suporte por e-mail e comunidade de alunos</li>
+                </ul>
+                <p style="font-size: 0.75rem; margin-top: 1rem; color: #475569;">*Oferta por tempo limitado. Acesso imediato após cadastro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÔNUS FINAL (centralizado) -->
+    <div class="final-cta">
+        <div class="container">
+            <h3 style="color: white; font-size: 1.5rem;"><i class="fas fa-globe"></i> Faça parte da maior comunidade cristã de idiomas</h3>
+            <p style="color: #cbd5e6; margin: 0.8rem auto; max-width: 500px;">+2.300 alunos já alcançaram fluência ministerial. Sua vez de impactar nações.</p>
+            <a href="https://wa.me/5541998778348?text=quero%20alcan%C3%A7ar%20na%C3%A7oes%20atrav%C3%A9s%20do%20Ingl%C3%AAs" class="btn btn-primary" style="margin-top: 0.5rem; background: white; color:#0a1a3a;"><i class="fab fa-whatsapp"></i> QUERO ME TORNAR FLUENTE COM PROPÓSITO</a>
+        </div>
+    </div>
+
+    <!-- FOOTER SEM CNPJ -->
+    <footer>
+        <div class="container">
+            <i class="fas fa-church" style="font-size: 1.8rem; color: #f5b042; margin-bottom: 0.5rem; display: inline-block;"></i>
+            <h3 style="color: white; font-weight: 600; font-size: 1.2rem;">Inglês Para Nações</h3>
+            <p>© 2025 • Transformando vidas através do idioma e da fé.<br> Todos os direitos reservados.</p>
+            <div style="margin-top: 0.8rem; font-size: 0.8rem;">
+                <span style="margin: 0 0.5rem;"><i class="fab fa-instagram"></i> @inglesparanacoes</span>
+                <span style="margin: 0 0.5rem;"><i class="fab fa-whatsapp"></i> Central de ajuda</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
